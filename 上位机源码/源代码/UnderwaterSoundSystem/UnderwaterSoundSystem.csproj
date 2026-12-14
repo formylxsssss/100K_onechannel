@@ -1,0 +1,431 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7FDF6B37-BA77-44B9-99EC-E6966DCEAD0D}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>LJS</RootNamespace>
+    <AssemblyName>采集器数显平台</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>采集器组.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Common, Version=1.0.3350.18060, Culture=neutral">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>ExFile\dll\Common.dll</HintPath>
+    </Reference>
+    <Reference Include="DevComponents.DotNetBar.Charts, Version=14.1.0.37, Culture=neutral, PublicKeyToken=7eb7c3a35b91de04, processorArchitecture=MSIL" />
+    <Reference Include="DevComponents.DotNetBar.Design, Version=14.1.0.37, Culture=neutral, PublicKeyToken=90f470f34c89ccaf, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>ExFile\donetbar14.1\DevComponents.DotNetBar.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="DevComponents.DotNetBar.Keyboard, Version=14.1.0.37, Culture=neutral, PublicKeyToken=7eb7c3a35b91de04, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>ExFile\donetbar14.1\DevComponents.DotNetBar.Keyboard.dll</HintPath>
+    </Reference>
+    <Reference Include="DevComponents.DotNetBar.Layout, Version=14.1.0.37, Culture=neutral, PublicKeyToken=7eb7c3a35b91de04, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>ExFile\donetbar14.1\DevComponents.DotNetBar.Layout.dll</HintPath>
+    </Reference>
+    <Reference Include="DevComponents.DotNetBar.Layout.Design, Version=14.1.0.37, Culture=neutral, PublicKeyToken=7eb7c3a35b91de04, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>ExFile\donetbar14.1\DevComponents.DotNetBar.Layout.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="DevComponents.DotNetBar.Schedule, Version=14.1.0.37, Culture=neutral, PublicKeyToken=7eb7c3a35b91de04, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>ExFile\donetbar14.1\DevComponents.DotNetBar.Schedule.dll</HintPath>
+    </Reference>
+    <Reference Include="DevComponents.DotNetBar.SuperGrid, Version=14.1.0.37, Culture=neutral, PublicKeyToken=7eb7c3a35b91de04, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>ExFile\donetbar14.1\DevComponents.DotNetBar.SuperGrid.dll</HintPath>
+    </Reference>
+    <Reference Include="DevComponents.DotNetBar2, Version=10.0.0.3, Culture=neutral, PublicKeyToken=c39c3242a43eee2b, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>ExFile\donetbar14.1\DevComponents.DotNetBar2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevComponents.Instrumentation, Version=14.1.0.37, Culture=neutral, PublicKeyToken=f90dc37c26666a67, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>ExFile\donetbar14.1\DevComponents.Instrumentation.dll</HintPath>
+    </Reference>
+    <Reference Include="DevComponents.Instrumentation.Design, Version=14.1.0.36, Culture=neutral, PublicKeyToken=76cb4c6eb576bca5, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>ExFile\donetbar14.1\DevComponents.Instrumentation.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="DevComponents.SuperGrid.Design, Version=14.1.0.37, Culture=neutral, PublicKeyToken=26d81176cfa2b486, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>ExFile\donetbar14.1\DevComponents.SuperGrid.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="DevComponents.TreeGX, Version=14.1.0.37, Culture=neutral, PublicKeyToken=055db68f670cfeab, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>ExFile\donetbar14.1\DevComponents.TreeGX.dll</HintPath>
+    </Reference>
+    <Reference Include="HighlightMarker, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\HighlightMarker.4.0.15\lib\net48\HighlightMarker.dll</HintPath>
+    </Reference>
+    <Reference Include="MathNet.Numerics, Version=5.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MathNet.Numerics.5.0.0\lib\net461\MathNet.Numerics.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="ShellProgressBar, Version=5.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\ShellProgressBar.5.2.0\lib\net461\ShellProgressBar.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.InteropServices.RuntimeInformation.4.3.0\lib\net45\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Text.Encoding.CodePages, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encoding.CodePages.4.0.1\lib\net46\System.Text.Encoding.CodePages.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.4.0\lib\net461\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="TeeChart, Version=3.2.2699.17379, Culture=neutral, PublicKeyToken=ec7a903a227899d6, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>ExFile\com\dll\TeeChart.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Business\Form_DataViewing.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Business\Form_DataViewing.designer.cs">
+      <DependentUpon>Form_DataViewing.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\Form_GatherList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Business\Form_GatherList.designer.cs">
+      <DependentUpon>Form_GatherList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\Form_Settings1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Business\Form_Settings1.Designer.cs">
+      <DependentUpon>Form_Settings1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\Form_Settings3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Business\Form_Settings3.Designer.cs">
+      <DependentUpon>Form_Settings3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\Form_Settings2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Business\Form_Settings2.Designer.cs">
+      <DependentUpon>Form_Settings2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Class\ComputerInfo.cs" />
+    <Compile Include="Class\DeviceConnectionManager.cs" />
+    <Compile Include="Business\OnlineCaptureGuard.cs" />
+    <Compile Include="Business\AcquisitionSettings.cs" />
+    <Compile Include="Business\AcquisitionFileName.cs" />
+    <Compile Include="Business\DatSamples.cs" />
+    <Compile Include="Business\LiveDatWriter.cs" />
+    <Compile Include="Business\Form_TimeHistory.cs" />
+    <Compile Include="Business\CardHourCatalog.cs" />
+    <Compile Include="Class\TimeHistoryTransfer.cs" />
+    <Compile Include="Class\emtClass.cs" />
+    <Compile Include="Class\EnumClass.cs" />
+    <Compile Include="Class\GlobalClass.cs" />
+    <Compile Include="Class\IEEE754Helper.cs" />
+    <Compile Include="Class\MyFFT.cs" />
+    <Compile Include="Class\userInfo.cs" />
+    <Compile Include="Common\UCSignalLamp\UCSignalLamp.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Common\UCSignalLamp\UCSignalLamp.Designer.cs">
+      <DependentUpon>UCSignalLamp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Common\UserControl\Form_Messagebox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\UserControl\Form_Messagebox.Designer.cs">
+      <DependentUpon>Form_Messagebox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Login\Login.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Login\Login.Designer.cs">
+      <DependentUpon>Login.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Mains\Form_Loading.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mains\Form_Loading.Designer.cs">
+      <DependentUpon>Form_Loading.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Mains\Form_Main.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mains\Form_Main.Designer.cs">
+      <DependentUpon>Form_Main.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Mains\MainConsole.cs" />
+    <Compile Include="Mains\MainStart.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Reports\Form_ReportDataList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\Form_ReportDataList.designer.cs">
+      <DependentUpon>Form_ReportDataList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SysSetup\Logs\Form_LogErr.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SysSetup\Logs\Form_LogErr.designer.cs">
+      <DependentUpon>Form_LogErr.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SysSetup\Logs\Form_LogSYS.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SysSetup\Logs\Form_LogSYS.designer.cs">
+      <DependentUpon>Form_LogSYS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SysSetup\Users\Form_UserAdd.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SysSetup\Users\Form_UserAdd.Designer.cs">
+      <DependentUpon>Form_UserAdd.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SysSetup\Users\Form_UserList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SysSetup\Users\Form_UserList.Designer.cs">
+      <DependentUpon>Form_UserList.cs</DependentUpon>
+    </Compile>
+    <Content Include="ExFile\FFTOp.dll" />
+    <Reference Include="FftSharp">
+      <HintPath>ExFile\FftSharp.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Content Include="Images\ico\数据同步.ico" />
+    <Content Include="Images\ico\数据同步_32.png" />
+    <Content Include="Images\ico\数据同步_48.png" />
+    <Content Include="Images\ico\数据同步_64.png" />
+    <None Include="Resources\56ms.png" />
+    <Content Include="采集器组.ico" />
+    <EmbeddedResource Include="Business\Form_DataViewing.resx">
+      <DependentUpon>Form_DataViewing.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Business\Form_GatherList.resx">
+      <DependentUpon>Form_GatherList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Business\Form_Settings1.resx">
+      <DependentUpon>Form_Settings1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Business\Form_Settings3.resx">
+      <DependentUpon>Form_Settings3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Business\Form_Settings2.resx">
+      <DependentUpon>Form_Settings2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\UCSignalLamp\UCSignalLamp.resx">
+      <DependentUpon>UCSignalLamp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\UserControl\Form_Messagebox.resx">
+      <DependentUpon>Form_Messagebox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login\Login.resx">
+      <DependentUpon>Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mains\Form_Loading.resx">
+      <DependentUpon>Form_Loading.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mains\Form_Main.resx">
+      <DependentUpon>Form_Main.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="Reports\Form_ReportDataList.resx">
+      <DependentUpon>Form_ReportDataList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SysSetup\Logs\Form_LogErr.resx">
+      <DependentUpon>Form_LogErr.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SysSetup\Logs\Form_LogSYS.resx">
+      <DependentUpon>Form_LogSYS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SysSetup\Users\Form_UserAdd.resx">
+      <DependentUpon>Form_UserAdd.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SysSetup\Users\Form_UserList.resx">
+      <DependentUpon>Form_UserList.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Content Include="说明.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="BaseInfo\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ExFile\com\dll\Common.dll" />
+    <Content Include="ExFile\com\dll\DevComponents.DotNetBar.Charts.dll" />
+    <Content Include="ExFile\com\dll\TeeChart.dll" />
+    <Content Include="ExFile\donetbar14.1\DevComponents.Charts.Design.dll" />
+    <Content Include="ExFile\donetbar14.1\DevComponents.DotNetBar.Charts.dll" />
+    <Content Include="ExFile\donetbar14.1\DevComponents.DotNetBar.Design.dll" />
+    <Content Include="ExFile\donetbar14.1\DevComponents.DotNetBar.Keyboard.dll" />
+    <Content Include="ExFile\donetbar14.1\DevComponents.DotNetBar.Layout.Design.dll" />
+    <Content Include="ExFile\donetbar14.1\DevComponents.DotNetBar.Layout.dll" />
+    <Content Include="ExFile\donetbar14.1\DevComponents.DotNetBar.Schedule.dll" />
+    <Content Include="ExFile\donetbar14.1\DevComponents.DotNetBar.SuperGrid.dll" />
+    <Content Include="ExFile\donetbar14.1\DevComponents.DotNetBar2.dll" />
+    <Content Include="ExFile\donetbar14.1\DevComponents.Instrumentation.Design.dll" />
+    <Content Include="ExFile\donetbar14.1\DevComponents.Instrumentation.dll" />
+    <Content Include="ExFile\donetbar14.1\DevComponents.SuperGrid.Design.dll" />
+    <Content Include="ExFile\donetbar14.1\DevComponents.TreeGX.dll" />
+    <Content Include="Images\background\登录01.png" />
+    <Content Include="Images\background\登录02.png" />
+    <Content Include="Images\bar\16_excel.png" />
+    <Content Include="Images\bar\16_保存.png" />
+    <Content Include="Images\bar\16_修改.png" />
+    <Content Include="Images\bar\16_删除.png" />
+    <Content Include="Images\bar\16_刷新.png" />
+    <Content Include="Images\bar\16_取消.png" />
+    <Content Include="Images\bar\16_小程序_黑.png" />
+    <Content Include="Images\bar\16_查看.png" />
+    <Content Include="Images\bar\16_添加.png" />
+    <Content Include="Images\bar\16_状态_黑.png" />
+    <Content Include="Images\bar\16_生产管理.png" />
+    <Content Include="Images\bar\16_电脑端_黑.png" />
+    <Content Include="Images\button\128_默认头像_黑.png" />
+    <Content Include="Images\button\14_关闭_白.png" />
+    <Content Include="Images\button\14_最大化01_白.png" />
+    <Content Include="Images\button\14_最大化02_白.png" />
+    <Content Include="Images\button\14_最大化_白.png" />
+    <Content Include="Images\button\14_最小化_白.png" />
+    <Content Include="Images\button\16_停用_黑.png" />
+    <Content Include="Images\button\16_取消选择.png" />
+    <Content Include="Images\button\16_启用_黑.png" />
+    <Content Include="Images\button\16_头像_白.png" />
+    <Content Include="Images\button\16_最大化01_白.png" />
+    <Content Include="Images\button\16_桌面主页_蓝.png" />
+    <Content Include="Images\button\16_确定.png" />
+    <Content Include="Images\button\16_退出_白色.png" />
+    <Content Include="Images\button\16_选择.png" />
+    <Content Include="Images\button\16_首页02_蓝色.png" />
+    <Content Include="Images\button\16_首页03_蓝.png" />
+    <Content Include="Images\button\20_关闭_白.png" />
+    <Content Include="Images\button\20_最大化_白.png" />
+    <Content Include="Images\button\20_最小化_白.png" />
+    <Content Include="Images\button\24_系统管理_灰.png" />
+    <Content Include="Images\button\32_向上01_黑.png" />
+    <Content Include="Images\button\32_向上02_黑.png" />
+    <Content Include="Images\button\32_向下01_黑.png" />
+    <Content Include="Images\button\32_向下02_黑.png" />
+    <Content Include="Images\button\32_批量添加_黑.png" />
+    <Content Include="Images\button\32_批量转移_黑.png" />
+    <Content Include="Images\menu\20_用户管理_黑.png" />
+    <Content Include="Images\menu\20_系统管理_黑.png" />
+    <Content Include="Images\menu\20_职务管理_黑.png" />
+    <Content Include="Images\menu\20_角色管理_黑.png" />
+    <Content Include="Images\menu\20_车间管理_黑.png" />
+    <Content Include="Images\menu\20_部门管理_黑.png" />
+    <Content Include="Images\menu\20_默认_黑.png" />
+    <Content Include="Images\other\头像01.png" />
+    <Content Include="Images\other\头像02.jpg" />
+    <None Include="Resources\20_角色管理_黑.png" />
+    <None Include="Resources\20_车间管理_黑.png" />
+    <None Include="Resources\20_职务管理_黑.png" />
+    <None Include="Resources\20_部门管理_黑.png" />
+    <None Include="Resources\16_停用2_黑.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

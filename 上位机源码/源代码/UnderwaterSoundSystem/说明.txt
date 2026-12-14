@@ -1,0 +1,111 @@
+﻿xhx_Messagebox frm = new xhx_Messagebox("超限数据信息，超幅值上限（5000）报警");
+frm.ShowDialog();
+
+//private async Task ProcessClientAsync(TcpClient client)
+//{
+//    using (NetworkStream stream = client.GetStream())
+//    {
+//        byte[] buffer = new byte[1024];
+//        int bytesRead;
+//        StringBuilder hexDataBuilder = new StringBuilder();
+
+//        while ((bytesRead = await stream.ReadAsync(buffer, 0, buffer.Length)) > 0)
+//        {
+//            string hexData = BitConverter.ToString(buffer, 0, bytesRead).Replace("-", "");
+//            hexDataBuilder.Append(hexData);
+//        }
+
+//        string completeHexData = hexDataBuilder.ToString();
+//        textBox_Log.AppendText(completeHexData);
+//    }
+//}
+
+private StringBuilder hexDataBuilder = new StringBuilder();
+private void ProcessHexData(byte[] data, int bytesRead)
+{
+    string hexData = BitConverter.ToString(data, 0, bytesRead).Replace("-", "");
+    hexDataBuilder.Append(hexData);
+}
+
+
+
+
+数据公式：
+using System;
+using System.Windows.Forms;
+
+namespace DataProcessingWinForms
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void btnProcessData_Click(object sender, EventArgs e)
+        {
+            // 模拟接收的数据
+            uint[] Senddata = new uint[64]; // 替换为实际的 SPI 接收数据
+            float[] temp2 = new float[64];
+            float[] Voltage = new float[64];
+            float temp0 = 1200, temp1 = 900;
+            int falsenum = 0;
+
+            // 初始化 Senddata 为模拟值
+            for (int i = 0; i < Senddata.Length; i++)
+            {
+                Senddata[i] = (uint)(i * 100); // 示例值
+            }
+
+            // 调用处理方法
+            SPI_RECV_FLOAT(Senddata, temp2, Voltage, temp0, temp1, ref falsenum);
+
+            // 显示结果到 TextBox
+            txtResult.Text = "Voltage values:\r\n";
+            for (int i = 0; i < Voltage.Length; i++)
+            {
+                txtResult.AppendText($"Channel {i}: {Voltage[i]:F2} V\r\n");
+            }
+        }
+
+        private void SPI_RECV_FLOAT(uint[] Senddata, float[] temp2, float[] Voltage, float temp0, float temp1, ref int falsenum)
+        {
+            int NUM_CH = 32; // 模拟通道数
+            uint[] uv_value = new uint[NUM_CH];
+            int[] my_value = new int[NUM_CH];
+
+            for (int i = 0; i < NUM_CH; i++) // 处理每通道数据
+            {
+                // 24位数据合成
+                uint tvalue = (uint)((Senddata[(i << 2)] << 16) + (Senddata[(i << 2) + 1] << 8) + Senddata[(i << 2) + 2]);
+
+                // 二进制补码计算
+                if ((tvalue & (1 << 23)) != 0) // 负数转换
+                {
+                    tvalue = ~tvalue & 0x00FFFFFF;
+                    uv_value[i] = tvalue * 1000; // 转为uV
+                    uv_value[i] >>= 1;
+                    my_value[i] = (int)uv_value[i];
+                    Voltage[i] = (float)my_value[i] / 1000 * 83 / 68 * 2;
+                }
+                else // 正数转换
+                {
+                    uv_value[i] = tvalue * 1000; // 转为uV
+                    uv_value[i] >>= 1;
+                    my_value[i] = (int)uv_value[i];
+                    Voltage[i] = (float)my_value[i] / 1000 * 83 / 68 * 2;
+                }
+            }
+
+            // 判断电压是否超出范围
+            if (Voltage[0] < temp1 || Voltage[0] > temp0)
+            {
+                temp2[falsenum] = Voltage[0];
+                falsenum++;
+                if (falsenum >= 1024)
+                    falsenum = 0;
+            }
+        }
+    }
+}
